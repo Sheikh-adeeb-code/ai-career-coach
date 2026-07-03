@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Career Coach | Dynamic Career Guidance & Mentoring</title>
+  <meta name="description" content="Explore career paths, find colleges, apply for scholarships, and chat with Mentor Pragya, your personalized AI Career Coach.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Background Glowing Orbs -->
+  <div class="ambient-glows">
+    <div class="glow-orb-1"></div>
+    <div class="glow-orb-2"></div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">
+        <i data-lucide="bot"></i>
+        <span>AI Career Coach</span>
+      </div>
+      <div class="nav-buttons">
+        <button id="nav-action-btn" class="btn btn-secondary" onclick="resetJourney()">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Restart Path</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================== -->
+  <!-- 1. HERO LANDING SECTION                        -->
+  <!-- ============================================== -->
+  <section id="hero" class="page-section active container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <h1>Find Your Future Path.<br>Meet Your <span>AI Mentor</span>.</h1>
+        <p>A comprehensive, free guidance portal for students of Class 10 and above. Discover subjects that fit your personality, explore curated colleges, and match with financial scholarships.</p>
+        
+        <div class="hero-features">
+          <div class="feature-item">
+            <i data-lucide="sparkles"></i>
+            <span>Compassionate, human-like AI Mentor available 24/7</span>
+          </div>
+          <div class="feature-item">
+            <i data-lucide="clipboard-check"></i>
+            <span>Interactive 5-minute skills & personality assessment</span>
+          </div>
+          <div class="feature-item">
+            <i data-lucide="graduation-cap"></i>
+            <span>Curated profiles for top colleges and entry pathways</span>
+          </div>
+          <div class="feature-item">
+            <i data-lucide="wallet"></i>
+            <span>Free database of national & private scholarships</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="showSection('auth')">
+          <span>Get Started for Free</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-container">
+          <div class="visual-sphere"></div>
+          <!-- Floating cards to represent guidance metrics -->
+          <div class="floating-card glass-card fc-1">
+            <i data-lucide="trending-up"></i>
+            <div>
+              <span>Recommended Path</span>
+              <p>AI Architect & Biotech</p>
+            </div>
+          </div>
+          <div class="floating-card glass-card fc-2">
+            <i data-lucide="award"></i>
+            <div>
+              <span>Scholarship Found</span>
+              <p>INSPIRE Scheme Match</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- 2. AUTH / SIGN UP SECTION                      -->
+  <!-- ============================================== -->
+  <section id="auth" class="page-section container">
+    <div class="auth-card glass-card">
+      <div class="auth-header">
+        <h2>Start Your Guidance Journey</h2>
+        <p>Create a free profile to initialize your AI Career Coach and track your assessment scores.</p>
+      </div>
+
+      <form id="signup-form" class="auth-form" onsubmit="handleSignUp(event)">
+        <div class="input-group">
+          <label for="student-name">Full Name</label>
+          <input type="text" id="student-name" placeholder="e.g. Sarah Jenkins" required>
+        </div>
+
+        <div class="input-group">
+          <label for="student-email">Email Address</label>
+          <input type="email" id="student-email" placeholder="e.g. sarah@example.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="student-grade">Current Grade / Education Level</label>
+          <select id="student-grade" required>
+            <option value="" disabled selected>Select level...</option>
+            <option value="Class 10">Completed Class 10</option>
+            <option value="Class 11">Studying Class 11</option>
+            <option value="Class 12">Studying Class 12</option>
+            <option value="Undergraduate">Undergrad College Student</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="justify-content: center; margin-top: 1rem;">
+          <span>Begin Assessment Quiz</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- 3. ASSESSMENT QUIZ SECTION                     -->
+  <!-- ============================================== -->
+  <section id="quiz" class="page-section container">
+    <div class="quiz-container glass-card">
+      <div class="quiz-progress-bar">
+        <div id="quiz-progress" class="quiz-progress-fill"></div>
+      </div>
+      
+      <div class="quiz-header">
+        <span id="quiz-question-number">Question 1 of 5</span>
+        <span id="quiz-category-tag">Interests & Activities</span>
+      </div>
+
+      <div class="quiz-question-container">
+        <h3 id="quiz-question-text">Loading question...</h3>
+        <div id="quiz-options-list" class="quiz-options">
+          <!-- Options rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="quiz-back-btn" class="btn btn-secondary" onclick="previousQuestion()">
+          <i data-lucide="chevron-left"></i>
+          <span>Back</span>
+        </button>
+        <button id="quiz-next-btn" class="btn btn-primary" onclick="nextQuestion()" disabled>
+          <span>Next Question</span>
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================== -->
+  <!-- 4. DASHBOARD & RESOURCE HUB (SPA DASHBOARD)    -->
+  <!-- ============================================== -->
+  <section id="dashboard" class="page-section">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-menu">
+          <div class="sidebar-tab active" onclick="switchTab('coach')">
+            <i data-lucide="bot"></i>
+            <span>AI Career Coach</span>
+          </div>
+          <div class="sidebar-tab" onclick="switchTab('colleges')">
+            <i data-lucide="school"></i>
+            <span>College Finder</span>
+          </div>
+          <div class="sidebar-tab" onclick="switchTab('scholarships')">
+            <i data-lucide="award"></i>
+            <span>Scholarships</span>
+          </div>
+          <div class="sidebar-tab" onclick="switchTab('careers')">
+            <i data-lucide="book-open"></i>
+            <span>Career Directory</span>
+          </div>
+        </div>
+
+        <div class="user-profile-widget">
+          <span class="username" id="widget-username">Sarah Jenkins</span>
+          <span class="userclass" id="widget-userclass">Class 11 Student</span>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard View Area -->
+      <main class="dashboard-main">
+
+        <!-- --- TAB CONTENT: AI COACH --- -->
+        <div id="tab-coach" class="tab-content active">
+          <div class="chat-layout">
+            <!-- Left Side: Chat Interface -->
+            <div class="chat-box">
+              <div class="chat-header">
+                <div class="chat-mentor-info">
+                  <div class="mentor-avatar-container">
+                    <img id="chat-mentor-avatar" src="assets/mentor_avatar.jpg" alt="Mentor Pragya">
+                    <div class="status-dot"></div>
+                  </div>
+                  <div>
+                    <span class="mentor-name">Mentor Pragya</span>
+                    <span class="mentor-role">AI Career Counselor & Guide</span>
+                  </div>
+                </div>
+                <button class="btn-icon" title="Clear conversation" onclick="clearChat()">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+
+              <!-- Chat Message Area -->
+              <div id="chat-thread" class="chat-thread">
+                <!-- Messages populated dynamically -->
+              </div>
+
+              <!-- Preset chips for quick queries -->
+              <div class="chat-footer">
+                <div id="quick-replies" class="quick-replies">
+                  <!-- Generated dynamically based on user profile -->
+                </div>
+                <div class="chat-input-wrapper">
+                  <input type="text" id="chat-input" placeholder="Ask Mentor Pragya about subjects, admissions, exams..." onkeypress="handleChatEnter(event)">
+                  <button class="btn-send" onclick="sendUserMessage()">
+                    <i data-lucide="send"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Mentor profile + Student Metrics -->
+            <div class="chat-sidebar-layout">
+              <div class="mentor-profile-card glass-card">
+                <img src="assets/mentor_avatar.jpg" alt="Mentor Pragya">
+                <h4>Mentor Pragya</h4>
+                <p class="title">Lead Career Counsel Advisor</p>
+                <p class="description">"A teacher shows the way; a mentor walks it with you." Pragya uses your skills profile, career database analytics, and friendly coaching to simplify your decision-making.</p>
+              </div>
+
+              <div class="student-metrics-card glass-card">
+                <h5>My Guidance Profile</h5>
+                <div class="metric-item">
+                  <span class="label">Top Interest Category</span>
+                  <span class="value" id="profile-top-interest">Computing</span>
+                </div>
+                <div class="metric-item">
+                  <span class="label">Problem-Solving Style</span>
+                  <span class="value" id="profile-solve-style">Logical</span>
+                </div>
+                <div class="metric-item">
+                  <span class="label">Preferred Env</span>
+                  <span class="value" id="profile-env">Office Tech</span>
+                </div>
+                <div class="metric-item">
+                  <span class="label">Recommended Stream</span>
+                  <span class="value" id="profile-stream">PCM (Science)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- --- TAB CONTENT: COLLEGES --- -->
+        <div id="tab-colleges" class="tab-content">
+          <div class="tab-header-actions">
+            <div class="tab-title">
+              <h2>Top Colleges & Institutes</h2>
+              <p>Explore elite colleges, eligibility metrics, entrance exams, and fee structures.</p>
+            </div>
+            <div class="filter-bar">
+              <div class="search-input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="college-search" placeholder="Search colleges or exams..." oninput="filterColleges()">
+              </div>
+              <select id="college-filter-stream" class="select-filter" onchange="filterColleges()">
+                <option value="all">All Fields</option>
+                <option value="engineering">Engineering & Tech</option>
+                <option value="medicine">Medicine & Healthcare</option>
+                <option value="design">Creative Design</option>
+                <option value="commerce">Commerce & Economics</option>
+                <option value="law">Law & Legal Studies</option>
+                <option value="humanities">Humanities & Liberal Arts</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="colleges-grid" class="resource-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- --- TAB CONTENT: SCHOLARSHIPS --- -->
+        <div id="tab-scholarships" class="tab-content">
+          <div class="tab-header-actions">
+            <div class="tab-title">
+              <h2>Scholarships & Financial Aid</h2>
+              <p>Find available scholarships to fund your education. Apply on government and private portals.</p>
+            </div>
+            <div class="filter-bar">
+              <div class="search-input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="scholarship-search" placeholder="Search provider or name..." oninput="filterScholarships()">
+              </div>
+              <select id="scholarship-filter-stream" class="select-filter" onchange="filterScholarships()">
+                <option value="all">All Streams</option>
+                <option value="science">Science (PCM/PCB)</option>
+                <option value="tech">Technology / Engineering</option>
+                <option value="class10">Class 10 Students</option>
+                <option value="allstreams">All Streams / General</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="scholarships-grid" class="resource-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- --- TAB CONTENT: CAREER DIRECTORY --- -->
+        <div id="tab-careers" class="tab-content">
+          <div class="tab-header-actions">
+            <div class="tab-title">
+              <h2>Career Pathways Library</h2>
+              <p>Deep-dive into academic prerequisites, standard pathways, and future scope of modern jobs.</p>
+            </div>
+            <div class="filter-bar">
+              <div class="search-input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="career-search" placeholder="Search titles or keywords..." oninput="filterCareers()">
+              </div>
+              <select id="career-filter-category" class="select-filter" onchange="filterCareers()">
+                <option value="all">All Categories</option>
+                <option value="Technology">Technology</option>
+                <option value="Medical">Medical & Science</option>
+                <option value="Commerce">Finance & Commerce</option>
+                <option value="Design">Creative Design</option>
+                <option value="Law">Law & Humanities</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="careers-grid" class="resource-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- Load Data and App Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
